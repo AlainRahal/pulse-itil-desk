@@ -125,3 +125,51 @@ $('export-csv').addEventListener('click', () => {
 });
 
 render();
+
+
+$('export-json').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(tickets, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pulse-itil-desk-backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+$('import-json-btn').addEventListener('click', () => {
+  $('import-json-input').click();
+});
+
+$('import-json-input').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (Array.isArray(parsed) && parsed.every((t) => t && t.id && t.title && t.status)) {
+      tickets = parsed;
+      saveTickets(tickets);
+      render();
+    }
+  } catch { /* ignore malformed backup */ }
+  e.target.value = '';
+});
+
+document.addEventListener('keydown', (e) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+    if (e.key === 'Escape' && document.activeElement === $('q-search')) {
+      $('q-search').value = '';
+      render();
+      $('q-search').blur();
+    }
+    return;
+  }
+  if (e.key === '/') {
+    e.preventDefault();
+    $('q-search').focus();
+  } else if (e.key === 'n') {
+    e.preventDefault();
+    $('f-title').focus();
+  }
+});
