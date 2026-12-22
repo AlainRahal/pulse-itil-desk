@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none';">
+  <title>Pulse ITIL Desk — Offline Service Desk</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Pulse ITIL Desk</h1>
+        <p>Clean-room, offline-first ITIL v4 incident &amp; request workbench (zero tracking, zero backend).</p>
+      </div>
+      <button id="export-csv" type="button">Export CSV</button>
+    </header>
+
+    <section class="kpis">
+      <div class="card"><div class="kpi-label">Total Tickets</div><div class="kpi-value" id="kpi-total">0</div></div>
+      <div class="card"><div class="kpi-label">Active Backlog</div><div class="kpi-value" id="kpi-active">0</div></div>
+      <div class="card"><div class="kpi-label">P1 Critical</div><div class="kpi-value" id="kpi-p1">0</div></div>
+      <div class="card"><div class="kpi-label">Resolved / Closed</div><div class="kpi-value" id="kpi-done">0</div></div>
+    </section>
+
+    <div class="layout">
+      <section class="card">
+        <h2>New Ticket</h2>
+        <form id="ticket-form">
+          <label for="f-title">Title</label>
+          <input id="f-title" type="text" required minlength="3" placeholder="e.g. OSPF neighbor flap on core link">
+          <label for="f-type">Type</label>
+          <select id="f-type"><option value="incident">Incident (INC)</option><option value="request">Service Request (REQ)</option></select>
+          <label for="f-impact">Impact</label>
+          <select id="f-impact"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+          <label for="f-urgency">Urgency</label>
+          <select id="f-urgency"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+          <label for="f-category">Category</label>
+          <input id="f-category" type="text" value="Networking">
+          <label for="f-requester">Requester</label>
+          <input id="f-requester" type="text" value="Service Desk">
+          <label for="f-desc">Description</label>
+          <textarea id="f-desc" rows="2" placeholder="Symptom, scope, or verification note"></textarea>
+          <button class="primary" type="submit">Create Ticket</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <input id="q-search" type="search" placeholder="Filter by ID, title, category...">
+          <select id="q-status">
+            <option value="all">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="pending">Pending</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select id="q-priority">
+            <option value="all">All Priorities</option>
+            <option value="P1">P1</option>
+            <option value="P2">P2</option>
+            <option value="P3">P3</option>
+            <option value="P4">P4</option>
+          </select>
+          <button id="reset-demo" type="button">Reset Demo</button>
+        </div>
+        <div id="ticket-list"></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
