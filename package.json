@@ -1,0 +1,27 @@
+{
+  "name": "pulse-itil-desk",
+  "version": "1.0.0",
+  "description": "Clean-room, offline-first ITIL v4 Service Desk with P1-P4 SLA routing, audit timeline, live filtering, metrics, and strict-CSP dark UI.",
+  "type": "module",
+  "main": "src/desk.js",
+  "bin": {
+    "pulse-desk": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "itil-v4",
+    "service-desk",
+    "itsm",
+    "incident-management",
+    "sla",
+    "offline-first",
+    "nodejs"
+  ],
+  "author": "Alain Rahal",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
