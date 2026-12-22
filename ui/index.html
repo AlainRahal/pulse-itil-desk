@@ -15,7 +15,12 @@
         <h1>Pulse ITIL Desk</h1>
         <p>Clean-room, offline-first ITIL v4 incident &amp; request workbench (zero tracking, zero backend).</p>
       </div>
-      <button id="export-csv" type="button">Export CSV</button>
+      <div class="actions">
+        <button id="export-json" type="button">Export JSON</button>
+        <button id="import-json-btn" type="button">Import JSON</button>
+        <input id="import-json-input" type="file" accept="application/json" hidden>
+        <button id="export-csv" type="button">Export CSV</button>
+      </div>
     </header>
 
     <section class="kpis">
