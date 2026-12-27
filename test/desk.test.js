@@ -9,6 +9,7 @@ import {
   filterTickets,
   transitionTicketStatus
 } from '../src/desk.js';
+import { handleDeskRequest } from '../src/api.js';
 
 test('computeSla maps ITIL v4 impact and urgency to P1-P4 targets', () => {
   assert.deepEqual(computeSla('high', 'high'), { priority: 'P1', responseMinutes: 15, resolutionHours: 4 });
@@ -47,4 +48,21 @@ test('computeDeskMetrics and exportDeskCsv produce accurate summaries', () => {
   const csv = exportDeskCsv(SEED_TICKETS);
   assert.match(csv, /^"id","type","priority"/);
   assert.match(csv, /"INC-1001"/);
+});
+
+test('handleDeskRequest serves /health, /metrics, filtered /tickets, /export.csv, and rejects POST', () => {
+  const health = handleDeskRequest({ method: 'GET', url: '/health' });
+  assert.equal(health.status, 200);
+  assert.deepEqual(JSON.parse(health.body), { ok: true, ticketCount: 4 });
+
+  const p1 = handleDeskRequest({ method: 'GET', url: '/tickets?priority=P1' });
+  assert.equal(p1.status, 200);
+  assert.equal(JSON.parse(p1.body).length, 1);
+
+  const csv = handleDeskRequest({ method: 'GET', url: '/export.csv' });
+  assert.equal(csv.status, 200);
+  assert.match(csv.contentType, /^text\/csv/);
+
+  assert.equal(handleDeskRequest({ method: 'POST', url: '/tickets' }).status, 405);
+  assert.equal(handleDeskRequest({ method: 'GET', url: '/unknown' }).status, 404);
 });
